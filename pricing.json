@@ -1,7 +1,7 @@
 {
   "_comment": "USD / 1M tokens. モデルIDの前方一致(最長一致)で適用。2026-10-11時点の公式料金表より。longContext は 1 リクエストの入力側合計(入力+キャッシュ読取+キャッシュ書込)が threshold を超えたときの単価。version は単価データの版 (日付 8 桁 + 連番 2 桁)。単価を変えたら必ず上げる",
   "schema": 1,
-  "version": 2026122001,
+  "version": 2026122201,
   "models": {
     "claude-sonnet-5-5":          { "input": 2, "output": 10, "cacheWrite5m": 2.5, "cacheWrite1h": 4, "cacheRead": 0.1 },
     "claude-sonnet-5":            { "input": 2, "output": 10, "cacheWrite5m": 2.5, "cacheWrite1h": 4, "cacheRead": 0.2 },
@@ -101,6 +101,12 @@
                                   "longContext": { "threshold": 272000, "input": 16, "output": 60, "cacheWrite5m": 20, "cacheWrite1h": 20, "cacheRead": 0.8 } },
     "gpt-6-luna-healthcare":      { "input": 0.1, "output": 0.5, "cacheWrite5m": 0.125, "cacheWrite1h": 0.125, "cacheRead": 0.01,
                                   "longContext": { "threshold": 272000, "input": 0.2, "output": 0.75, "cacheWrite5m": 0.25, "cacheWrite1h": 0.25, "cacheRead": 0.02 } },
+    "claude-opus-5-6":            { "input": 4, "output": 20, "cacheWrite5m": 5, "cacheWrite1h": 8, "cacheRead": 0.2 },
+    "claude-sonnet-5-6":          { "input": 2, "output": 10, "cacheWrite5m": 2.5, "cacheWrite1h": 4, "cacheRead": 0.1 },
+    "gpt-6-2-cyber":              { "input": 40, "output": 200, "cacheWrite5m": 50, "cacheWrite1h": 50, "cacheRead": 2,
+                                  "longContext": { "threshold": 272000, "input": 80, "output": 300, "cacheWrite5m": 100, "cacheWrite1h": 100, "cacheRead": 4 } },
+    "gpt-6-3-astra-law":          { "input": 8, "output": 40, "cacheWrite5m": 10, "cacheWrite1h": 10, "cacheRead": 0.4,
+                                  "longContext": { "threshold": 272000, "input": 16, "output": 60, "cacheWrite5m": 20, "cacheWrite1h": 20, "cacheRead": 0.8 } },
     "<synthetic>":                { "input": 0, "output": 0, "cacheWrite5m": 0, "cacheWrite1h": 0, "cacheRead": 0 }
   }
 }
