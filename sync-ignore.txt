@@ -2,10 +2,16 @@
 # 古い世代 (AI コーディングツールでは使われない)
 ^gpt-3
 ^gpt-4
-# 音声・検索・画像など、チャット以外の用途
+^gemini-1
+^gemini-2-0
+# 音声・検索・画像・動画・ロボティクスなど、チャット以外の用途
 search
 transcribe
 tts
 audio
 realtime
 image
+^gemini-gemma
+^gemini-omni
+^gemini-robotics
+computer-use

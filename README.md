@@ -20,11 +20,11 @@ https://raw.githubusercontent.com/Inhouse-erp/AiCostTray-pricing/main/pricing.js
 
 - 変換は `scripts/sync_litellm.py` が行う。LLM は使わない
   - 単価は 1 トークンあたりから 100 万トークンあたりに直す
-  - モデルID は、GPT 系の `gpt-5.4` を `gpt-5-4` に読み替える
+  - モデルID は、GPT 系の `gpt-5.4` を `gpt-5-4` に、Gemini 系の `gemini/gemini-2.5-pro` を `gemini-2-5-pro` に読み替える
   - LiteLLM の `cache_creation_input_token_cost_above_1hr` をキャッシュ書込 1h にする。無いモデル (OpenAI など) は、今の値が 5m と同じなら 5m に合わせる
   - 長文脈の割増は `..._above_272k_tokens` などから取る
 - pricing.json にあるモデル: LiteLLM と値が違えば LiteLLM の値にする。LiteLLM に無い項目・モデル (引退した古いモデルなど) は今の値のまま
-- LiteLLM にあって pricing.json に無い Claude / GPT のモデルは追加する。要らないものは PR から行を消し、`sync-ignore.txt` に正規表現を足す (次回から追加しない)。古い世代 (gpt-3 / gpt-4) と、音声・検索・画像のモデルは最初から除いている
+- LiteLLM にあって pricing.json に無い Claude / GPT / Gemini のモデルは追加する。要らないものは PR から行を消し、`sync-ignore.txt` に正規表現を足す (次回から追加しない)。古い世代 (gpt-3 / gpt-4 / gemini-1 / gemini-2-0) と、音声・検索・画像・動画・ロボティクスなどのモデルは最初から除いている
 - 差分があれば `version` を上げる (日本時間の日付 + 連番)
 - 自動マージしないもの: 同期の中の検証で問題が見つかった版 (単価が 10 倍を超えて変わる、0 になる など)。PR の本文に問題を書き、人が見る。validate も落ちるので、そのままではマージできない
 - 要らないモデルが追加されたときは、マージ後に pricing.json から行を消す PR を出し (version を上げる)、`sync-ignore.txt` にパターンを足す
