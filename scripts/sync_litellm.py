@@ -4,7 +4,7 @@
   python scripts/sync_litellm.py litellm.json pricing.json --summary summary.md
 
 - pricing.json にあるモデル: LiteLLM の値と違えば LiteLLM の値にする。LiteLLM に無い項目・モデルは今の値のまま
-- LiteLLM にあって pricing.json に無い Claude / GPT のモデル: 追加する (sync-ignore.txt のパターンに当たるものは除く)
+- LiteLLM にあって pricing.json に無い Claude / GPT / Gemini のモデル: 追加する (sync-ignore.txt のパターンに当たるものは除く)
 - 値を変えたら version を上げて pricing.json を書き直す
 - 変わったかどうかを GitHub Actions の出力 (changed=true/false) に書き、PR の本文にする要約を --summary に書く
 """
@@ -27,15 +27,16 @@ BASE_KEYS = {
     "cacheRead": "cache_read_input_token_cost",
 }
 LC_SUFFIXES = ["100k", "128k", "200k", "272k", "512k"]
-PROVIDERS = {"anthropic", "openai"}
-CANDIDATE = re.compile(r"^(claude-[a-z]+-\d|gpt-\d)")
+PROVIDERS = {"anthropic", "openai", "gemini"}
+CANDIDATE = re.compile(r"^(claude-[a-z]+-\d|gpt-\d|gemini-)")
 # 日付つき・Bedrock 形式・latest などの別名は追加しない (アプリは日付の接尾辞を外して照合する)
 ALIAS = re.compile(r"-\d{8}|-\d{4}-\d{2}-\d{2}|-\d{4}$|v\d:\d|latest")
 
 
 def to_ours(litellm_id):
-    """gpt-5.4-pro → gpt-5-4-pro (アプリは . を - に読み替えて照合する)"""
-    return re.sub(r"^gpt-(\d+)\.(\d+)", r"gpt-\1-\2", litellm_id)
+    """gpt-5.4-pro → gpt-5-4-pro、gemini/gemini-2.5-pro → gemini-2-5-pro (アプリは . を - に読み替えて照合する)"""
+    s = re.sub(r"^gemini/", "", litellm_id)
+    return re.sub(r"^(gpt|gemini)-(\d+)\.(\d+)", r"\1-\2-\3", s)
 
 
 def plain(d):
